@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MARVELOUS ARCHITECTURE AROUND THE WORLD</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            DEFAULT: '#d4af37',
+                            light: '#f3e5ab',
+                            dark: '#aa8c2c'
+                        },
+                        darkBg: '#070a13',
+                        cardBg: '#111827',
+                        glass: 'rgba(17, 24, 39, 0.75)'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar & Animations */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #070a13; }
+        ::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 4px; }
+        
+        .glass-panel {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa8c2c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float { animation: float 5s ease-in-out infinite; }
+        
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee { display: flex; width: 200%; animation: marquee 25s linear infinite; }
+    </style>
+</head>
+<body class="bg-darkBg text-gray-100 font-sans selection:bg-gold selection:text-black">
+
+    <!-- Sticky Navigation Bar -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 glass-panel border-b border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#home" class="flex items-center space-x-3 group">
+                <div class="w-10 h-10 rounded-full bg-gold/10 border border-gold flex items-center justify-center text-gold group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-landmark text-lg"></i>
+                </div>
+                <span class="font-serif text-lg sm:text-xl font-bold gold-gradient-text tracking-wider">MARVELOUS ARCHITECTURE</span>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden lg:flex items-center space-x-8 text-sm font-medium">
+                <a href="#home" class="hover:text-gold transition-colors">Home</a>
+                <a href="#explore" class="hover:text-gold transition-colors">Explore</a>
+                <a href="#hidden-marvels" class="hover:text-gold transition-colors">Hidden Marvels</a>
+                <a href="#quiz" class="hover:text-gold transition-colors">Quiz</a>
+                <a href="#mini-game" class="hover:text-gold transition-colors">Guess Country</a>
+                <a href="#facts" class="hover:text-gold transition-colors">Fun Facts</a>
+            </nav>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden glass-panel border-b border-gold/20 px-4 pt-2 pb-6 space-y-3">
+            <a href="#home" class="block py-2 hover:text-gold transition-colors">Home</a>
+            <a href="#explore" class="block py-2 hover:text-gold transition-colors">Explore</a>
+            <a href="#hidden-marvels" class="block py-2 hover:text-gold transition-colors">Hidden Marvels</a>
+            <a href="#quiz" class="block py-2 hover:text-gold transition-colors">Quiz</a>
+            <a href="#mini-game" class="block py-2 hover:text-gold transition-colors">Guess Country</a>
+            <a href="#facts" class="block py-2 hover:text-gold transition-colors">Fun Facts</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&q=80&w=2000" alt="Taj Mahal Architecture" class="w-full h-full object-cover scale-105 animate-pulse duration-[10000ms]">
+            <div class="absolute inset-0 bg-gradient-to-t from-darkBg via-darkBg/80 to-darkBg/40"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-5xl mx-auto px-4 text-center py-20">
+            <span class="inline-block py-1 px-4 rounded-full bg-gold/10 border border-gold/30 text-gold text-xs sm:text-sm tracking-widest uppercase mb-6 animate-float">
+                ✨ Digital Museum & Exploration Experience
+            </span>
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-6 leading-tight">
+                MARVELOUS ARCHITECTURE <br><span class="gold-gradient-text">AROUND THE WORLD</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto mb-10 font-light">
+                Beyond imagination. Across civilizations. Discover the monumental wonders humans built throughout history.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#explore" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gold text-black font-bold tracking-wider hover:bg-gold-light transition shadow-lg shadow-gold/20 flex items-center justify-center space-x-2">
+                    <span>EXPLORE THE WORLD</span>
+                    <i class="fa-solid fa-arrow-down"></i>
+                </a>
+                <a href="#quiz" class="w-full sm:w-auto px-8 py-4 rounded-xl glass-panel text-gold font-bold tracking-wider hover:bg-gold/10 transition border border-gold/40 flex items-center justify-center space-x-2">
+                    <span>START YOUR ADVENTURE</span>
+                    <i class="fa-solid fa-compass"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Scrolling Ticker -->
+        <div class="absolute bottom-0 left-0 right-0 py-3 bg-darkBg/90 border-t border-gold/20 overflow-hidden z-20">
+            <div class="animate-marquee whitespace-nowrap text-gold/80 font-serif text-sm tracking-widest uppercase">
+                <span class="mx-6">✦ Ancient Wonders</span>
+                <span class="mx-6">•</span>
+                <span class="mx-6">Hidden Masterpieces</span>
+                <span class="mx-6">•</span>
+                <span class="mx-6">Impossible Structures</span>
+                <span class="mx-6">•</span>
+                <span class="mx-6">Timeless Beauty</span>
+                <span class="mx-6">✦ Ancient Wonders</span>
+                <span class="mx-6">•</span>
+                <span class="mx-6">Hidden Masterpieces</span>
+                <span class="mx-6">•</span>
+                <span class="mx-6">Impossible Structures</span>
+                <span class="mx-6">•</span>
+                <span class="mx-6">Timeless Beauty</span>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive World Explorer Section -->
+    <section id="explore" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold mb-4">Interactive World Explorer</h2>
+            <p class="text-gray-400 max-w-xl mx-auto">Filter masterpieces across continents, styles, and civilizations.</p>
+        </div>
+
+        <!-- Filters & Search Controls -->
+        <div class="glass-panel p-6 rounded-2xl mb-12 shadow-xl space-y-6">
+            <!-- Search Bar -->
+            <div class="relative">
+                <i class="fa-solid fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gold"></i>
+                <input type="text" id="searchInput" placeholder="Search monuments by name, country, or keyword..." class="w-full bg-darkBg border border-gold/30 rounded-xl py-3 pl-12 pr-4 text-gray-100 placeholder-gray-500 focus:outline-none focus:border-gold transition">
+            </div>
+
+            <!-- Continent Buttons -->
+            <div>
+                <p class="text-xs font-semibold text-gold tracking-widest uppercase mb-3">Filter by Continent</p>
+                <div class="flex flex-wrap gap-2" id="continent-filters">
+                    <button onclick="filterContinent('All')" class="continent-btn px-4 py-2 rounded-lg bg-gold text-black font-semibold text-sm transition">All</button>
+                    <button onclick="filterContinent('Asia')" class="continent-btn px-4 py-2 rounded-lg glass-panel hover:bg-gold/20 text-gray-300 text-sm transition">Asia</button>
+                    <button onclick="filterContinent('Europe')" class="continent-btn px-4 py-2 rounded-lg glass-panel hover:bg-gold/20 text-gray-300 text-sm transition">Europe</button>
+                    <button onclick="filterContinent('Africa')" class="continent-btn px-4 py-2 rounded-lg glass-panel hover:bg-gold/20 text-gray-300 text-sm transition">Africa</button>
+                    <button onclick="filterContinent('North America')" class="continent-btn px-4 py-2 rounded-lg glass-panel hover:bg-gold/20 text-gray-300 text-sm transition">North America</button>
+                    <button onclick="filterContinent('South America')" class="continent-btn px-4 py-2 rounded-lg glass-panel hover:bg-gold/20 text-gray-300 text-sm transition">South America</button>
+                    <button onclick="filterContinent('Oceania')" class="continent-btn px-4 py-2 rounded-lg glass-panel hover:bg-gold/20 text-gray-300 text-sm transition">Oceania</button>
+                </div>
+            </div>
+
+            <!-- Style Filters -->
+            <div>
+                <p class="text-xs font-semibold text-gold tracking-widest uppercase mb-3">Filter by Architectural Style</p>
+                <div class="flex flex-wrap gap-2" id="style-filters">
+                    <button onclick="filterStyle('All')" class="style-btn px-4 py-2 rounded-lg bg-gold text-black font-semibold text-sm transition">All Styles</button>
+                    <button onclick="filterStyle('Ancient')" class="style-btn px-4 py-2 rounded-lg glass-panel hover:bg-gold/20 text-gray-300 text-sm transition">Ancient</button>
+                    <button onclick="filterStyle('Modern')" class="style-btn px-4 py-2 rounded-lg glass-panel hover:bg-gold/20 text-gray-300 text-sm transition">Modern</button>
+                    <button onclick="filterStyle('Religious')" class="style-btn px-4 py-2 rounded-lg glass-panel hover:bg-gold/20 text-gray-300 text-sm transition">Religious</button>
+                    <button onclick="filterStyle('Futuristic')" class="style-btn px-4 py-2 rounded-lg glass-panel hover:bg-gold/20 text-gray-300 text-sm transition">Futuristic</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Architectural Wonder Cards Grid -->
+        <div id="wonders-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Dynamic Wonder Cards will be rendered here via JS -->
+        </div>
+    </section>
+
+    <!-- Hidden Marvels Section -->
+    <section id="hidden-marvels" class="py-24 bg-cardBg/50 border-y border-gold/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-gold text-sm tracking-widest uppercase">Secret Architectural Gems</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold mt-2">THE WONDERS YOU NEVER KNEW EXISTED</h2>
+                <p class="text-gray-400 mt-3 max-w-xl mx-auto">Extraordinary masterpieces hidden away from mainstream tourist trails.</p>
+            </div>
+
+            <div id="hidden-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Hidden marvel cards rendered via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture Challenge Quiz -->
+    <section id="quiz" class="py-24 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <span class="text-gold text-sm tracking-widest uppercase">Interactive Test</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">CAN YOU IDENTIFY THIS ARCHITECTURAL WONDER?</h2>
+            <p class="text-gray-400 mt-2">Test your global architecture knowledge and earn points!</p>
+        </div>
+
+        <div id="quiz-container" class="glass-panel p-8 rounded-3xl shadow-2xl relative overflow-hidden">
+            <!-- Quiz active content injected here -->
+        </div>
+    </section>
+
+    <!-- Guess the Country Mini-Game -->
+    <section id="mini-game" class="py-24 bg-cardBg/40 border-y border-gold/10">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-gold text-sm tracking-widest uppercase">Mini-Game Challenge</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">GUESS THE COUNTRY</h2>
+                <p class="text-gray-400 mt-2">Identify the nation where this landmark stands!</p>
+            </div>
+
+            <div id="country-game-container" class="glass-panel p-8 rounded-3xl shadow-2xl">
+                <!-- Mini-game injected here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Did You Know? Fascinating Facts Section -->
+    <section id="facts" class="py-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <span class="text-gold text-sm tracking-widest uppercase">Mind-Blowing Trivia</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">DID YOU KNOW?</h2>
+            <p class="text-gray-400 mt-2">Fascinating secrets of engineering and human ingenuity.</p>
+        </div>
+
+        <div class="glass-panel p-8 sm:p-12 rounded-3xl text-center relative overflow-hidden">
+            <div class="absolute -top-10 -right-10 text-gold/10 text-9xl font-serif select-none">“</div>
+            <div id="fact-display" class="min-h-[120px] flex items-center justify-center">
+                <p id="fact-text" class="text-xl sm:text-2xl font-serif text-gray-200 leading-relaxed"></p>
+            </div>
+            <button onclick="nextFact()" class="mt-8 px-6 py-3 rounded-xl bg-gold text-black font-bold hover:bg-gold-light transition shadow-lg shadow-gold/20 inline-flex items-center space-x-2">
+                <i class="fa-solid fa-shuffle"></i>
+                <span>Reveal Another Fact</span>
+            </button>
+        </div>
+    <!-- Modal for Detailed Wonder View -->
+    <div id="wonder-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4 overflow-y-auto">
+        <div class="glass-panel max-w-3xl w-full rounded-3xl overflow-hidden shadow-2xl relative my-8">
+            <button onclick="closeModal()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/60 text-gold flex items-center justify-center hover:bg-gold hover:text-black transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="relative h-72 sm:h-96">
+                <img id="modal-img" src="" alt="Monument" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-darkBg via-transparent to-transparent"></div>
+                <div class="absolute bottom-6 left-6 right-6">
+                    <span id="modal-continent" class="px-3 py-1 rounded-full bg-gold/20 border border-gold/40 text-gold text-xs font-semibold mb-2 inline-block"></span>
+                    <h2 id="modal-title" class="font-serif text-3xl sm:text-4xl font-bold text-white"></h2>
+                    <p id="modal-location" class="text-gray-300 text-sm mt-1"></p>
+                </div>
+            </div>
+            <div class="p-6 sm:p-8 space-y-6">
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pb-6 border-b border-gold/20">
+                    <div>
+                        <span class="text-xs text-gray-400 block uppercase">Style</span>
+                        <span id="modal-style" class="font-semibold text-gold"></span>
+                    </div>
+                    <div>
+                        <span class="text-xs text-gray-400 block uppercase">Period / Year</span>
+                        <span id="modal-period" class="font-semibold text-gray-200"></span>
+                    </div>
+                    <div>
+                        <span class="text-xs text-gray-400 block uppercase">Fascinating Fact</span>
+                        <span id="modal-fact" class="text-sm text-gray-300 col-span-2 sm:col-span-1"></span>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-serif text-xl font-bold text-gold mb-3">Historical Background & Significance</h3>
+                    <p id="modal-history" class="text-gray-300 leading-relaxed"></p>
+                </div>
+                <div>
+                    <h3 class="font-serif text-xl font-bold text-gold mb-3">Construction Techniques</h3>
+                    <p id="modal-techniques" class="text-gray-300 leading-relaxed"></p>
+                </div>
+                <!-- Bottom Close Button -->
+                <div class="pt-6 border-t border-gold/20 text-center">
+                    <button onclick="closeModal()" class="w-full sm:w-auto px-8 py-3 rounded-xl bg-gold text-black font-bold text-sm hover:bg-gold-light transition shadow-lg shadow-gold/20">
+                        Close Window
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Achievements Modal -->
+    <div id="achievements-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+        <div class="glass-panel max-w-lg w-full rounded-3xl p-6 sm:p-8 relative">
+            <button onclick="closeAchievements()" class="absolute top-4 right-4 text-gold hover:text-white">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 mx-auto rounded-full bg-gold/10 border border-gold flex items-center justify-center text-gold text-2xl mb-3">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-gold">Explorer Achievements</h3>
+                <p id="achievement-subtitle" class="text-sm text-gray-400 mt-1">Discover wonders and score points to unlock badges!</p>
+            </div>
+            <div id="achievements-list" class="space-y-4 max-h-96 overflow-y-auto pr-2">
+                <!-- Badges injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-gold/20 bg-darkBg text-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div class="flex items-center justify-center space-x-3">
+                <div class="w-8 h-8 rounded-full bg-gold/10 border border-gold flex items-center justify-center text-gold">
+                    <i class="fa-solid fa-landmark text-sm"></i>
+                </div>
+                <span class="font-serif text-lg font-bold gold-gradient-text tracking-wider">MARVELOUS ARCHITECTURE</span>
+            </div>
+            <p class="text-gray-400 text-sm max-w-md mx-auto">
+                An immersive digital museum celebrating human creativity, monumental stonecraft, and timeless architectural wonders across civilizations.
+            </p>
+            <div class="flex justify-center space-x-6 text-sm text-gray-400">
+                <a href="#home" class="hover:text-gold transition">Home</a>
+                <a href="#explore" class="hover:text-gold transition">Explore</a>
+                <a href="#hidden-marvels" class="hover:text-gold transition">Hidden Marvels</a>
+                <a href="#quiz" class="hover:text-gold transition">Quiz</a>
+                <a href="#facts" class="hover:text-gold transition">Facts</a>
+            </div>
+            <p class="text-xs text-gray-500 pt-4 border-t border-gold/10">
+                © 2026 Marvelous Architecture Around The World. Designed with passion & precision.
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // --- DATA REPOSITORY ---
+        const wondersData = [
+            {
+                id: 1,
+                name: "Brihadeeswara Temple",
+                location: "Thanjavur, India",
+                continent: "Asia",
+                style: "Religious",
+                period: "1010 CE (Chola Dynasty)",
+                fact: "The vimana tower is so tall that its shadow supposedly never falls on the ground at noon.",
+                image: "images/brihadeeswara.jpg",
+                history: "Brihadisvara Temple, called Rajarajesvaram ('Lord of Rajaraja') by its builder, and known locally as Thanjai Periya Kovil ('Thanjavur Big Temple') and Peruvudaiyar Kovil ('Temple of the great lord'), is a Shaivite Hindu temple built in a Chola architectural style located on the south bank of the Cauvery river in Thanjavur, Tamil Nadu, India. It is one of the largest Hindu temples and an exemplar of Tamil architecture. It is also called Dakshina Meru (Meru of the South). Built by Chola emperor Rajaraja I between 1003 and 1010 CE, the temple is a part of the UNESCO World Heritage Site known as the Great Living Chola Temples, along with the Chola-era Gangaikonda Cholapuram temple and Airavatesvara temple, which are about 70 kilometres (43 mi) and 40 kilometres (25 mi) to its northeast respectively",
+                techniques: "Constructed entirely of granite blocks transported without mortar using an intricate inclined ramp system over 6 kilometers long."
+            },
+            {
+                id: 2,
+                name: "Kailasa Temple",
+                location: "Ellora, India",
+                continent: "Asia",
+                style: "Ancient",
+                period: "8th Century CE (Rashtrakuta Dynasty)",
+                fact: "Carved entirely from a single massive rock cliff, excavators removed over 400,000 tons of rock working top-down.",
+                image: "images/kailasa.jpg",
+                history: "The Kailasha (IAST: Kailāśa) or Kailasha-natha (IAST: Kailāśa-nātha) temple is the largest of the rock-cut Hindu temples at the Ellora Caves in Chhatrapati Sambhaji Nagar district of Maharashtra, India.A megalith carved into a cliff face, it is considered one of the most remarkable cave temples in the world because of its size, architecture, and sculptural treatment. It has been called the climax of the rock-cut phase of Indian architecture. The top of the structure over the sanctuary is 32.6 metres (107 ft) above the level of the court below. Although the rock face slopes downwards from the rear of the temple to the front, archaeologists believe it was sculpted from a single rock.",
+                techniques: "Master artisans carved vertical trenches down into the basalt cliff face, chiseling outward and downward with supreme spatial calculation."
+            },
+            {
+                id: 3,
+                name: "Petra",
+                location: "Ma'an, Jordan",
+                continent: "Asia",
+                style: "Ancient",
+                period: "c. 312 BCE (Nabatean Kingdom)",
+                fact: "Known as the 'Rose City' due to the pinkish hue of the sandstone cliffs into which its elaborate facades are carved.",
+                image: "images/petra.jpg",
+                history: "Petra is an ancient city and archaeological site in southern Jordan. Famous for its rock-cut architecture and water conduit systems, Petra is also called the Rose City because of the colour of the sandstone from which it is carved.The city is one of the New 7 Wonders of the World and a UNESCO World Heritage Site.",
+                techniques: "Carved directly into sheer sandstone canyon walls using chisel and hammer, complemented by an ingenious hydraulic dam and terracotta pipeline water system."
+            },
+            {
+                id: 4,
+                name: "Derinkuyu Underground City",
+                location: "Nevşehir, Türkiye",
+                continent: "Asia",
+                style: "Ancient",
+                period: "c. 7th–8th Century BCE",
+                fact: "Descends to a depth of approximately 85 meters and could safely house up to 20,000 people along with livestock.",
+                image: "images/derinkuyu.png",
+                history: "Derinkuyu (Turkish pronunciation: [deˈɾinkuju])[a][b], also known as Malakopi, is an ancient multi-level underground city near the modern town of Derinkuyu in Nevşehir Province, Turkey, extending to a depth of approximately 85 metres (280 ft). It is large enough to have sheltered as many as 20,000 people together with their livestock and food stores. It is the largest excavated underground city in Turkey and is one of several underground complexes found throughout Cappadocia.",
+                techniques: "Features multi-level subterranean chambers equipped with ventilation shafts, wine presses, stables, churches, and heavy rolling stone doors."
+            },
+            {
+                id: 5,
+                name: "Great Mosque of Djenné",
+                location: "Djenné, Mali",
+                continent: "Africa",
+                style: "Religious",
+                period: "1907 (Original structure 13th Century)",
+                fact: "It is the largest mud-brick (adobe) building in the world, re-plastered annually by the entire town in a massive festival.",
+                image: "images/djenne.jpg",
+                history: "The Great Mosque of Djenné in the Sudano-Sahelian architectural style is the largest adobe brick building in the world.The mosque is located in the city of Djenné, Mali, on the flood plain of the Bani River. The first mosque on the site was built around the 13th century, but the current structure dates from 1907. As well as being the centre of the community of Djenné, it is one of the most famous landmarks in Africa. Along with the Old Towns of Djenné, it was designated a World Heritage Site by UNESCO in 1988.",
+                techniques: "Built from sun-baked earthen bricks (ferey) bound with mud mortar and reinforced with toron (palm wood beams) protruding from the walls."
+            },
+            {
+                id: 6,
+                name: "Sagrada Família",
+                location: "Barcelona, Spain",
+                continent: "Europe",
+                style: "Modern",
+                period: "1882 – Present (Antoni Gaudí)",
+                fact: "Construction has spanned over 140 years, making it one of the longest-running architectural projects in human history.",
+                image: "images/sagrada.jpg",
+                history: "The Sagrada Familia (full name Basílica i Temple Expiatori de la Sagrada Família) is a large Roman Catholic church in Barcelona, Catalonia, Spain. It was designed by architect Antoni Gaudi (1852–1926).  Although it was not finished at the time, the church was declared a UNESCO World Heritage Site. In November 2010 it was consecrated (dedicated to a special purpose) and made a minor basilica by Pope Benedict XVI.Building of the Sagrada Familia began in 1882. Gaudi started working on it in 1883.He took over the project, and changed it with his ideas on architecture and engineering.Gaudi worked on it until he died. At the time of his death in 1926, less than a quarter of the building was finished.[8] The Sagrada Familia's building was slow. It needed private donations (people giving money to it). It was stopped by the Spanish Civil War—only to start again in the 1950s. Building was more than halfway done after 2010.On 30 October 2025, Sagrada Família became the world's tallest church after a part of its central tower was lifted into place and reached 162.91 m, surpassing Ulm Minster (161.53 m). After 144 years, the central tower was completed and reached its full height of 172.5 m on 20 February 2026. It is exactly one metre lower than the Montserrat Hill in Barcelona. Gaudí said: My works shall not exceed those of Lord.",
+                techniques: "Gaudí avoided straight lines, utilizing catenary arches, hyperbolic paraboloid geometries, and intricate stone columns mimicking forest canopies."
+            },
+            {
+                id: 7,
+                name: "Hagia Sophia",
+                location: "Istanbul, Türkiye",
+                continent: "Asia / Europe",
+                style: "Religious",
+                period: "537 CE (Byzantine Empire)",
+                fact: "Its colossal dome was considered an engineering miracle of late antiquity, seemingly suspended from the heavens on a golden chain of light.",
+                image: "images/hagia.avif",
+                history:" Hagia Sophia, officially the Hagia Sophia Grand Mosque, is a mosque and a major cultural and historical site in Istanbul, Turkey. It was formerly a church (360–1453) and a museum (1935–2020). The last of three church buildings to be successively erected on the site by the Eastern Roman Empire, it was completed in AD 537, becoming the world's largest interior space and among the first to employ a fully pendentive dome. It is considered the epitome of Byzantine architecture and is said to have changed the history of architecture.From its dedication in 360 until 1453, Hagia Sophia served as the cathedral of Constantinople in the Byzantine liturgical tradition, except for the period 1204–1261 when the Latin Crusaders installed their own hierarchy. After the fall of Constantinople in 1453, it served as a mosque, having its minarets added soon after. The site became a museum in 1935, and was redesignated as a mosque in 2020.",
+                techniques: "Engineered by Isidore of Miletus and Anthemius of Tralles using lightweight brick arches and pendentives to transition square bases into a vast circular dome."
+            },
+            {
+                id: 8,
+                name: "Mont-Saint-Michel",
+                location: "Normandy, France",
+                continent: "Europe",
+                style: "Ancient",
+                period: "708 CE onward (Medieval)",
+                fact: "Perched on a rocky tidal island that becomes completely surrounded by water during peak spring tides.",
+                image: "images/mont.jpg",
+                history: "Mont Saint Miché; English: Saint Michael's Mount) is a tidal island and mainland commune in Normandy, France.The island lies approximately one kilometre (half a nautical mile) off France's north-western coast, at the mouth of the Couesnon Rivr near Avranches and is 7 hectares (17 acres) in area. The mainland part of the commune is 393 hectares (971 acres) in area so that the total surface of the commune is 400 hectares (990 acres).[4][5] As of 2023, the island has a population of 23.The commune's position—on an island just a few hundred metres from land—made it accessible at low tide to the many pilgrims to its abbey, and defensible as the incoming tide stranded, drove off, or drowned threats on foot. The island remained unconquered during the Hundred Years' War. A small garrison fended off a full attack by the English in 1433.Louis XI recognised the benefits of its natural defence and turned it into a prison. The abbey was used regularly as a prison during the Ancien Régime.Mont-Saint-Michel and its surrounding bay were inscribed on the UNESCO list of World Heritage Sites in 1979 for its unique aesthetic and importance as a Catholic site. It is visited by more than three million people each year, and is the most-visited tourist attraction in France outside of Paris. Over 60 buildings within the commune are protected as historical monuments.",
+                techniques: "Vertical medieval Gothic construction stacked defensive walls, monastic refectories, and spires in tiers upon a steep granitic islet."
+            },
+            {
+                id: 9,
+                name: "Lalibela Rock-Hewn Churches",
+                location: "Lalibela, Ethiopia",
+                continent: "Africa",
+                style: "Religious",
+                period: "12th – 13th Century (Zagwe Dynasty)",
+                fact: "Carved downward into volcanic red scoria rock trenches, connected by a maze of subterranean tunnels and hidden crypts.",
+                image: "images/lalibela.jpg",
+                history: "According to local tradition, Lalibela (traditionally known as Roha) was founded by an Agew family called the Zagwa or Zagwe in 1137 AD. Tradition holds that in Ethiopia prior to his accession to the throne, Gebre Meskel Lalibela was guided by Christ on a tour of Jerusalem, and instructed to build a second Jerusalem in Ethiopia. The churches are said to have been built during the Zagwe dynasty, under the rule of King Gebre Mesqel Lalibela (r. ca. 1181–1221 AD), although it is more likely that they evolved into their current form over the course of several phases of construction and alteration of preexisting structures.The site of the rock-hewn churches of Lalibela was first included on the UNESCO World Heritage List in 1978.",
+                techniques: "Monolithic excavation where skilled artisans chipped away entire cubic blocks of volcanic tuff from the outside in."
+            },
+            {
+                id: 10,
+                name: "Himeji Castle",
+                location: "Hyōgo Prefecture, Japan",
+                continent: "Asia",
+                style: "Ancient",
+                period: "1301 / Remodeled 1609",
+                fact: "Known as 'Hakuro-jō' (White Heron Castle) due to its brilliant white exterior and elegant winged roof gables.",
+                image: "images/himeji.jpg",
+                history: "Himeyama hill, the location of present-day Himeji Castle, was first fortified in 1333 by Akamatsu Norimura, the shugo of Harima Province, during the Genkō War.In 1346, his son Sadanori demolished this fort and built Himeyama Castle in its place.In 1545, the Kuroda clan was stationed here by order of the Kodera clan, and feudal ruler Kuroda Shigetaka remodeled the castle into Himeji Castle, completing the work in 1561.In 1580, Kuroda Yoshitaka presented the castle to Toyotomi Hideyoshi, and in 1581 Hideyoshi significantly expanded the castle, building a three-story keep with an area of about 55 m2 (590 ft2).Following the Battle of Sekigahara in 1600, Tokugawa Ieyasu granted Himeji Castle to his son-in-law, Ikeda Terumasa, as a reward for his help in battle. Ikeda demolished the three-story keep Hideyoshi had built in 1581, and completely rebuilt and expanded the castle from 1601 to 1609, adding three moats and transforming it into the castle complex that is seen today.",
+                techniques: "Advanced timber framing combined with fire-resistant white plaster coating and sophisticated defensive labyrinthine fortifications."
+            },
+            {
+                id: 11,
+                name: "Colosseum",
+                location: "Rome, Italy",
+                continent: "Europe",
+                style: "Ancient",
+                period: "80 CE (Flavian Dynasty)",
+                fact: "Could hold over 50,000 spectators and be completely evacuated in under 15 minutes using an ingenious system of exit arches called vomitoria.",
+                image: "images/col.jpg",
+                history: "The Colosseum (/ˌkɒləˈsiːəm/ KOL-ə-SEE-əm; Italian: Colosseo [kolosˈsɛːo]) is an elliptical amphitheatre in the centre of the city of Rome, Italy, just east of the Roman Forum. It is the largest ancient amphitheatre ever built, and is the largest standing amphitheatre in the world. Construction began under Emperor Vespasian (r. 69–79 AD) in 72 and was completed in AD 80 under his successor and heir, Titus (r. 79–81).Further modifications were made during the reign of Domitian (r. 81–96).The three emperors who were patrons of the work are known as the Flavian dynasty, and the amphitheatre was named the Flavian Amphitheatre (Latin: Amphitheatrum Flavium; Italian: Anfiteatro Flavio [aɱfiteˈaːtro ˈflaːvjo]) by later classicists and archaeologists for its association with their family name (Flavius).",
+                techniques: "Pioneered the widespread use of Roman concrete (opus caementicium), travertine stone, and tiered barrel-vaulted arches."
+            },
+            {
+                id: 12,
+                name: "Burj Khalifa",
+                location: "Dubai, United Arab Emirates",
+                continent: "Asia",
+                style: "Futuristic",
+                period: "2010 (Modern)",
+                fact: "At 828 meters tall, its tiered Y-shaped floor plan was architecturally inspired by the Hymenocallis (spider lily) desert flower.",
+                image: "images/burj.jpeg",
+                history: "The Burj Khalifa (previously known as Burj Dubai prior to inauguration) is a megatall skyscraper in Dubai, United Arab Emirates. Designed by Skidmore, Owings & Merrill, it is the world's tallest structure, with a total height of 829.8 m (2,722 ft, or just over half a mile) and a roof height (excluding the antenna, but including a 242.6 m spire) of 828 m (2,717 ft). It has been the tallest building in the world since its complete inauguration in 2011, surpassing Taipei 101, which had held the record since 2004.",
+                techniques: "Bundled tube structural system resisting high-velocity desert winds, reinforced concrete podiums, and reflective aluminum-glass curtain walls."
+            }
+        ];
+
+        const hiddenMarvelsData = [
+            {
+                name: "Chand Baori",
+                location: "Abhaneri, India",
+                fact: "Features 3,500 narrow symmetrical stone steps descending 13 stories into a cool subterranean water reservoir.",
+                image: "images/chand.jpg",
+                desc: "Built in the 9th century in Rajasthan, this geometric stepwell collected monsoon rainwater while offering villagers a cool retreat from blistering desert heat."
+            },
+            {
+                name: "Rani ki Vav",
+                location: "Patan, India",
+                fact: "Designed as an inverted temple highlighting the sanctity of water, adorned with over 500 major sculptural masterpieces.",
+                image: "images/rani.jpg",
+                desc: "Commissioned in the 11th century by Queen Udayamati of the Solanki dynasty, silt buried the subterranean marvel for centuries until rediscovered in the late 1980s."
+            },
+            {
+                name: "Buzludzha Monument",
+                location: "Balkan Mountains, Bulgaria",
+                fact: "A colossal futuristic concrete saucer perched atop a stormy mountain peak, resembling a landed UFO.",
+                image: "images/buzludzha.jpg",
+                desc: "Constructed in 1981 as a brutalist communist assembly hall, its interior was once glittering with mosaics before falling into cinematic abandonment."
+            },
+            {
+                name: "Kumbhalgarh Fort",
+                location: "Rajasthan, India",
+                fact: "Boasts a massive perimeter wall 36 kilometers long—the second longest continuous wall on Earth after the Great Wall of China.",
+                image: "images/kumbhalgarh.jpg",
+                desc: "Protected by seven fortified gates and thick ramparts wide enough for eight horses abreast, the inner fortress contains over 300 ancient temples."
+            },
+            {
+                name: "The Longyou Caves",
+                location: "Zhejiang, China",
+                fact: "24 massive underground caverns hand-carved out of solid siltstone with uniform parallel chisel marks across ceilings and walls.",
+                image: "images/longyou.jpg",
+                desc: "An enduring archaeological mystery created over 2,000 years ago without leaving any historical records or visible rubble removal evidence."
+            },
+            {
+                name: "The Ancient City of Shibam",
+                location: "Hadramaut, Yemen",
+                fact: "Often called the 'Manhattan of the Desert', featuring 16th-century mud-brick skyscrapers soaring up to 11 stories high.",
+                image: "images/shibam.jpg",
+                desc: "One of the oldest examples of vertical urban planning, designed to protect inhabitants from Bedouin tribal raids while preserving scarce fertile valley land."
+            }
+        ];
+
+        const quizQuestions = [
+            {
+                question: "Which ancient Indian monument was carved entirely top-down from a single massive rock cliff?",
+                options: ["Brihadeeswara Temple", "Kailasa Temple", "Taj Mahal", "Hampi Stone Chariot"],
+                answer: 1,
+                fact: "Kailasa Temple (Ellora) required excavators to remove 400,000 tons of rock working exclusively top-to-bottom."
+            },
+            {
+                question: "The Great Mosque of Djenné in Mali is world-famous for being constructed out of what primary material?",
+                options: ["White Marble", "Red Sandstone", "Mud-Brick (Adobe)", "Solid Granite"],
+                answer: 2,
+                fact: "It is the largest mud-brick structure on Earth and is re-plastered every year by the local community."
+            },
+            {
+                question: "Who is the visionary Catalan architect behind Barcelona's legendary Sagrada Família?",
+                options: ["Antoni Gaudí", "Le Corbusier", "Santiago Calatrava", "Oscar Niemeyer"],
+                answer: 0,
+                fact: "Antoni Gaudí dedicated his final decades to the basilica, incorporating organic natural geometries into its spires."
+            },
+            {
+                question: "Derinkuyu in Türkiye is celebrated for being an extraordinary example of what type of architecture?",
+                options: ["Cliffside Palaces", "A Multi-Level Underground City", "Suspended Glass Bridges", "Cliffside Monasteries"],
+                answer: 1,
+                fact: "Derinkuyu descends 85 meters underground with ventilation shafts and living quarters for 20,000 people."
+            },
+            {
+                question: "Petra in Jordan is renowned for its elaborate facades carved directly into cliffs of what color?",
+                options: ["Pure White Marble", "Dark Basalt", "Rose-Red Sandstone", "Golden Limestone"],
+                answer: 2,
+                fact: "Petra is known as the 'Rose City' due to the natural pinkish-red tones of the desert sandstone."
+            },
+            {
+                question: "Mont-Saint-Michel in France is uniquely situated upon what geological formation?",
+                options: ["A Volcanic Crater", "A Tidal Island", "A Glacier Moraine", "A Salt Flat"],
+                answer: 1,
+                fact: "Mont-Saint-Michel becomes completely surrounded by sea water during high spring tides."
+            },
+            {
+                question: "The Brihadeeswara Temple in India was built primarily out of which stone without using mortar?",
+                options: ["Granite", "Sandstone", "Basalt", "Limestone"],
+                answer: 0,
+                fact: "Thousands of granite blocks were fitted together through precise interlocking weight distribution and ramps."
+            },
+            {
+                question: "Himeji Castle in Japan is romantically nicknamed after which bird?",
+                options: ["Golden Eagle", "White Heron", "Black Raven", "Snow Phoenix"],
+                answer: 1,
+                fact: "Its brilliant white exterior and tiered winged gables earned it the name 'White Heron Castle' (Hakuro-jō)."
+            },
+            {
+                question: "What architectural engineering feature makes Istanbul's Hagia Sophia world-renowned?",
+                options: ["Twin revolving towers", "A massive floating central dome", "Underground catacombs", "Pyramidal apex"],
+                answer: 1,
+                fact: "Completed in 537 CE, its dome was hailed as a miracle of late antiquity engineering."
+            },
+            {
+                question: "The Burj Khalifa in Dubai was architecturally inspired by which desert flower?",
+                options: ["Cactus Blossom", "Hymenocallis (Spider Lily)", "Desert Rose", "Acacia Flower"],
+                answer: 1,
+                fact: "The Y-shaped floor plan of the Burj Khalifa was inspired by the petals of the Hymenocallis flower."
+            }
+        ];
+
+        const countryGameData = [
+            { name: "Taj Mahal", country: "India", options: ["India", "Egypt", "UAE", "Turkey"], image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&q=80&w=800" },
+            { name: "Colosseum", country: "Italy", options: ["Greece", "Italy", "Spain", "France"], image: "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&q=80&w=800" },
+            { name: "Sydney Opera House", country: "Australia", options: ["New Zealand", "Australia", "Canada", "UK"], image: "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&q=80&w=800" },
+            { name: "Christ the Redeemer", country: "Brazil", options: ["Argentina", "Brazil", "Chile", "Peru"], image: "https://images.unsplash.com/photo-1619546813926-a78fa637ea69?auto=format&fit=crop&q=80&w=800" },
+            { name: "Eiffel Tower", country: "France", options: ["Germany", "France", "Belgium", "Italy"], image: "https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&q=80&w=800" }
+        ];
+
+        const funFactsList = [
+            "The Kailasa Temple in Ellora was carved top-down out of a single rock mountain cliff, generating zero rubble output on the ground.",
+            "The Great Wall of China is not just a single wall, but a vast sprawling network of fortifications built over two millennia.",
+            "The Pantheon in Rome features the world's largest unreinforced ancient concrete dome, complete with an open oculus at its center.",
+            "The Leaning Tower of Pisa began tilting during its construction in 1173 due to soft foundation soil on one side.",
+            "Chartres Cathedral in France contains medieval stained glass windows whose exact chemical creation formula remains an enigma.",
+            "The Great Pyramid of Giza was originally encased in highly polished white limestone blocks that reflected the desert sun like a giant mirror."
+        ];
+
+        // --- STATE VARIABLES ---
+        let currentContinent = 'All';
+        let currentStyle = 'All';
+        let searchQuery = '';
+        let discoveredCount = parseInt(localStorage.getItem('discoveredCount') || '0');
+        let quizScore = 0;
+        let currentQuizIndex = 0;
+        let countryGameIndex = 0;
+        let countryGameScore = 0;
+        let countryGameStreak = 0;
+        let currentFactIndex = 0;
+        let achievements = JSON.parse(localStorage.getItem('achievements') || JSON.stringify([
+            { id: 'discover_5', title: 'Architecture Explorer', desc: 'Discover 5 wonders in the museum', target: 5, unlocked: discoveredCount >= 5 },
+            { id: 'discover_10', title: 'History Detective', desc: 'Discover 10 architectural wonders', target: 10, unlocked: discoveredCount >= 10 },
+            { id: 'quiz_master', title: 'Master Builder', desc: 'Score 50+ points in the Quiz', target: 50, unlocked: false }
+        ]));
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderWonders();
+            renderHiddenMarvels();
+            renderQuiz();
+            renderCountryGame();
+            nextFact();
+            updateAchievementBadge();
+
+            // Search input listener
+            document.getElementById('searchInput').addEventListener('input', (e) => {
+                searchQuery = e.target.value.toLowerCase();
+                renderWonders();
+            });
+
+            // Mobile menu toggle
+            document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+                const menu = document.getElementById('mobile-menu');
+                menu.classList.toggle('hidden');
+            });
+        });
+
+        // --- WONDERS RENDER & FILTER ---
+        function filterContinent(continent) {
+            currentContinent = continent;
+            updateButtonStyles('continent-filters', continent, 'continent-btn');
+            renderWonders();
+        }
+
+        function filterStyle(style) {
+            currentStyle = style;
+            updateButtonStyles('style-filters', style, 'style-btn');
+            renderWonders();
+        }
+
+        function updateButtonStyles(containerId, activeVal, btnClass) {
+            const container = document.getElementById(containerId);
+            const buttons = container.querySelectorAll(`.${btnClass}`);
+            buttons.forEach(btn => {
+                if (btn.textContent.includes(activeVal)) {
+                    btn.className = `${btnClass} px-4 py-2 rounded-lg bg-gold text-black font-semibold text-sm transition`;
+                } else {
+                    btn.className = `${btnClass} px-4 py-2 rounded-lg glass-panel hover:bg-gold/20 text-gray-300 text-sm transition`;
+                }
+            });
+        }
+
+        function renderWonders() {
+            const grid = document.getElementById('wonders-grid');
+            grid.innerHTML = '';
+
+            const filtered = wondersData.filter(item => {
+                const matchContinent = currentContinent === 'All' || item.continent.includes(currentContinent);
+                const matchStyle = currentStyle === 'All' || item.style === currentStyle;
+                const matchSearch = item.name.toLowerCase().includes(searchQuery) || item.location.toLowerCase().includes(searchQuery) || item.style.toLowerCase().includes(searchQuery);
+                return matchContinent && matchStyle && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-gray-400">No architectural wonders found matching your criteria.</div>`;
+                return;
+            }
+
+            filtered.forEach(wonder => {
+                const card = document.createElement('div');
+                card.className = "glass-panel rounded-2xl overflow-hidden shadow-xl hover:border-gold transition-all duration-300 group flex flex-col justify-between";
+                card.innerHTML = `
+                    <div>
+                        <div class="relative h-60 overflow-hidden">
+                            <img src="${wonder.image}" alt="${wonder.name}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-gold text-xs font-semibold border border-gold/30">${wonder.continent}</span>
+                            <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-gold/90 text-black text-xs font-bold">${wonder.style}</span>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <div class="text-xs text-gray-400 flex items-center space-x-1">
+                                <i class="fa-solid fa-location-dot text-gold"></i>
+                                <span>${wonder.location}</span>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold group-hover:text-gold transition">${wonder.name}</h3>
+                            <p class="text-xs text-gold/80 font-medium">Period: ${wonder.period}</p>
+                            <p class="text-sm text-gray-300 line-clamp-2">${wonder.fact}</p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="openModal(${wonder.id})" class="w-full py-3 rounded-xl bg-gold/10 hover:bg-gold hover:text-black border border-gold/30 text-gold font-bold text-sm transition flex items-center justify-center space-x-2">
+                            <span>Discover More</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // --- MODAL POPUP ---
+        function openModal(id) {
+            const wonder = wondersData.find(w => w.id === id);
+            if (!wonder) return;
+
+            document.getElementById('modal-img').src = wonder.image;
+            document.getElementById('modal-continent').textContent = wonder.continent;
+            document.getElementById('modal-title').textContent = wonder.name;
+            document.getElementById('modal-location').innerHTML = `<i class="fa-solid fa-location-dot text-gold mr-1"></i> ${wonder.location}`;
+            document.getElementById('modal-style').textContent = wonder.style;
+            document.getElementById('modal-period').textContent = wonder.period;
+            document.getElementById('modal-fact').textContent = wonder.fact;
+            document.getElementById('modal-history').textContent = wonder.history;
+            document.getElementById('modal-techniques').textContent = wonder.techniques;
+
+            document.getElementById('wonder-modal').classList.remove('hidden');
+            document.getElementById('wonder-modal').classList.add('flex');
+
+            // Track discovery for achievements
+            discoveredCount++;
+            localStorage.setItem('discoveredCount', discoveredCount);
+            checkAchievements();
+        }
+
+        function closeModal() {
+            document.getElementById('wonder-modal').classList.remove('flex');
+            document.getElementById('wonder-modal').classList.add('hidden');
+        }
+
+        // --- HIDDEN MARVELS ---
+        function renderHiddenMarvels() {
+            const grid = document.getElementById('hidden-grid');
+            grid.innerHTML = '';
+
+            hiddenMarvelsData.forEach((marvel, index) => {
+                const card = document.createElement('div');
+                card.className = "glass-panel rounded-2xl overflow-hidden shadow-xl border border-gold/20 flex flex-col justify-between";
+                card.innerHTML = `
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="${marvel.image}" alt="${marvel.name}" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-darkBg via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <span class="text-xs text-gold uppercase tracking-widest">${marvel.location}</span>
+                        <h3 class="font-serif text-2xl font-bold">${marvel.name}</h3>
+                        <div id="hidden-content-${index}" class="hidden space-y-3 pt-2 border-t border-gold/20 animate-fade-in">
+                            <p class="text-sm text-gold font-medium">⚡ ${marvel.fact}</p>
+                            <p class="text-xs text-gray-300 leading-relaxed">${marvel.desc}</p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="revealMystery(${index})" id="reveal-btn-${index}" class="w-full py-3 rounded-xl bg-gold/10 hover:bg-gold hover:text-black border border-gold/30 text-gold font-bold text-sm transition flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-eye"></i>
+                            <span>Reveal the Mystery</span>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function revealMystery(index) {
+            const content = document.getElementById(`hidden-content-${index}`);
+            const btn = document.getElementById(`reveal-btn-${index}`);
+            content.classList.toggle('hidden');
+            if (!content.classList.contains('hidden')) {
+                btn.innerHTML = `<i class="fa-solid fa-eye-slash"></i><span>Hide Details</span>`;
+                btn.classList.add('bg-gold', 'text-black');
+            } else {
+                btn.innerHTML = `<i class="fa-solid fa-eye"></i><span>Reveal the Mystery</span>`;
+                btn.classList.remove('bg-gold', 'text-black');
+            }
+        }
+
+        // --- ARCHITECTURE QUIZ ---
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            if (currentQuizIndex >= quizQuestions.length) {
+                container.innerHTML = `
+                    <div class="text-center py-10 space-y-6">
+                        <div class="w-20 h-20 mx-auto rounded-full bg-gold/20 border border-gold flex items-center justify-center text-gold text-3xl">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <h3 class="font-serif text-3xl font-bold text-gold">Quiz Completed!</h3>
+                        <p class="text-xl text-gray-300">Your Final Score: <span class="font-bold text-gold">${quizScore}</span> / ${quizQuestions.length * 10}</p>
+                        <button onclick="restartQuiz()" class="px-8 py-3 rounded-xl bg-gold text-black font-bold hover:bg-gold-light transition shadow-lg shadow-gold/20">
+                            Play Again
+                        </button>
+                    </div>
+                `;
+                if (quizScore >= 50) unlockAchievement('quiz_master');
+                return;
+            }
+
+            const q = quizQuestions[currentQuizIndex];
+            const progress = ((currentQuizIndex + 1) / quizQuestions.length) * 100;
+
+            container.innerHTML = `
+                <div class="space-y-6">
+                    <div class="flex items-center justify-between text-xs text-gold font-semibold uppercase tracking-widest">
+                        <span>Question ${currentQuizIndex + 1} of ${quizQuestions.length}</span>
+                        <span>Score: ${quizScore} pts</span>
+                    </div>
+                    <div class="w-full bg-darkBg h-2 rounded-full overflow-hidden border border-gold/20">
+                        <div class="bg-gold h-full transition-all duration-300" style="width: ${progress}%"></div>
+                    </div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-gray-100">${q.question}</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        ${q.options.map((opt, idx) => `
+                            <button onclick="selectQuizAnswer(${idx})" id="quiz-opt-${idx}" class="p-4 rounded-xl glass-panel text-left hover:bg-gold/20 border border-gold/30 text-gray-200 transition font-medium flex items-center justify-between">
+                                <span>${opt}</span>
+                                <span class="w-6 h-6 rounded-full border border-gold/40 flex items-center justify-center text-xs text-gold">${String.fromCharCode(65 + idx)}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="quiz-feedback" class="hidden pt-4 border-t border-gold/20 space-y-3">
+                        <p id="feedback-text" class="font-semibold text-lg"></p>
+                        <p id="feedback-fact" class="text-sm text-gray-300"></p>
+                        <button onclick="nextQuizQuestion()" class="px-6 py-2 rounded-xl bg-gold text-black font-bold text-sm hover:bg-gold-light transition">
+                            Next Question <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectQuizAnswer(selectedIndex) {
+            const q = quizQuestions[currentQuizIndex];
+            const feedbackDiv = document.getElementById('quiz-feedback');
+            const feedbackText = document.getElementById('feedback-text');
+            const feedbackFact = document.getElementById('feedback-fact');
+
+            // Disable all options
+            q.options.forEach((_, idx) => {
+                const btn = document.getElementById(`quiz-opt-${idx}`);
+                btn.disabled = true;
+                if (idx === q.answer) {
+                    btn.classList.add('bg-emerald-900/60', 'border-emerald-500', 'text-white');
+                } else if (idx === selectedIndex) {
+                    btn.classList.add('bg-rose-900/60', 'border-rose-500', 'text-white');
+                }
+            });
+
+            if (selectedIndex === q.answer) {
+                quizScore += 10;
+                feedbackText.innerHTML = `<span class="text-emerald-400">✨ Correct! (+10 points)</span>`;
+            } else {
+                feedbackText.innerHTML = `<span class="text-rose-400">❌ Incorrect! The correct answer was "${q.options[q.answer]}".</span>`;
+            }
+
+            feedbackFact.textContent = `💡 Fact: ${q.fact}`;
+            feedbackDiv.classList.remove('hidden');
+        }
+
+        function nextQuizQuestion() {
+            currentQuizIndex++;
+            renderQuiz();
+        }
+
+        function restartQuiz() {
+            currentQuizIndex = 0;
+            quizScore = 0;
+            renderQuiz();
+        }
+
+        // --- GUESS THE COUNTRY MINI-GAME ---
+        function renderCountryGame() {
+            const container = document.getElementById('country-game-container');
+            if (countryGameIndex >= countryGameData.length) {
+                container.innerHTML = `
+                    <div class="text-center py-10 space-y-6">
+                        <div class="w-20 h-20 mx-auto rounded-full bg-gold/20 border border-gold flex items-center justify-center text-gold text-3xl">
+                            <i class="fa-solid fa-earth-americas"></i>
+                        </div>
+                        <h3 class="font-serif text-3xl font-bold text-gold">Game Complete!</h3>
+                        <p class="text-xl text-gray-300">Final Score: <span class="font-bold text-gold">${countryGameScore}</span> / ${countryGameData.length * 10}</p>
+                        <p class="text-sm text-gold">Highest Streak: ${countryGameStreak}</p>
+                        <button onclick="restartCountryGame()" class="px-8 py-3 rounded-xl bg-gold text-black font-bold hover:bg-gold-light transition shadow-lg shadow-gold/20">
+                            Play Again
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            const item = countryGameData[countryGameIndex];
+            container.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="relative h-64 rounded-2xl overflow-hidden shadow-xl border border-gold/30">
+                        <img src="${item.image}" alt="Monument" class="w-full h-full object-cover">
+                    </div>
+                    <div class="space-y-6">
+                        <div class="flex items-center justify-between text-xs text-gold uppercase tracking-widest font-semibold">
+                            <span>Landmark ${countryGameIndex + 1} of ${countryGameData.length}</span>
+                            <span>Score: ${countryGameScore}</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-gray-100">Which country does <span class="text-gold">${item.name}</span> belong to?</h3>
+                        <div class="grid grid-cols-2 gap-3" id="country-options">
+                            ${item.options.map(country => `
+                                <button onclick="guessCountry('${country}', '${item.country}')" class="country-btn p-3 rounded-xl glass-panel hover:bg-gold/20 border border-gold/30 text-gray-200 text-sm font-semibold transition">
+                                    ${country}
+                                </button>
+                            `).join('')}
+                        </div>
+                        <div id="country-feedback" class="hidden pt-2 text-sm font-bold"></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function guessCountry(selected, correct) {
+            const feedback = document.getElementById('country-feedback');
+            const buttons = document.querySelectorAll('.country-btn');
+            buttons.forEach(btn => btn.disabled = true);
+
+            if (selected === correct) {
+                countryGameScore += 10;
+                countryGameStreak++;
+                feedback.innerHTML = `<span class="text-emerald-400">✨ Correct! It is in ${correct}.</span>`;
+            } else {
+                countryGameStreak = 0;
+                feedback.innerHTML = `<span class="text-rose-400">❌ Incorrect! It is located in ${correct}.</span>`;
+            }
+            feedback.classList.remove('hidden');
+
+            setTimeout(() => {
+                countryGameIndex++;
+                renderCountryGame();
+            }, 1800);
+        }
+
+        function restartCountryGame() {
+            countryGameIndex = 0;
+            countryGameScore = 0;
+            countryGameStreak = 0;
+            renderCountryGame();
+        }
+
+        // --- DID YOU KNOW? ---
+        function nextFact() {
+            const factText = document.getElementById('fact-text');
+            factText.textContent = funFactsList[currentFactIndex];
+            currentFactIndex = (currentFactIndex + 1) % funFactsList.length;
+        }
+    </script>
+</body>
+</html>
